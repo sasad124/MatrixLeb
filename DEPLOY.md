@@ -57,6 +57,7 @@ services:
   - type: web
     name: lebanon-business-demos
     runtime: static
+    buildCommand: echo "no build step"
     staticPublishPath: .
 ```
 
