@@ -1,51 +1,255 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lebanon Business Demo Websites | MatrixLeb</title>
-  <meta name="description" content="15 distinct demo websites for Lebanon businesses, designed and built by MatrixLeb.">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#f5f4f0;--ink:#1d1d1b;--muted:#666;--card:#fff;--line:#e2dfd8}
-    *{box-sizing:border-box} body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-    .wrap{width:min(1200px,calc(100% - 2.5rem));margin-inline:auto;padding:4rem 0}
-    h1{font-family:"Playfair Display",serif;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;margin:0 0 .8rem;letter-spacing:-.02em}
-    .lead{color:var(--muted);max-width:720px;margin:0 0 2.5rem;font-size:1.05rem}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-    .card{background:var(--card);border:1px solid var(--line);padding:1.4rem;text-decoration:none;color:inherit;transition:.25s ease;display:flex;flex-direction:column}
-    .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.06);border-color:#cfcac0}
-    .k{font-size:.7rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-bottom:.6rem}
-    .card h2{font-size:1.2rem;margin:0 0 .3rem;font-weight:700}
-    .card p{margin:0 0 1rem;color:var(--muted);font-size:.92rem}
-    .meta{margin-top:auto;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:.5rem}
-    .tag{font-size:.72rem;font-weight:700;color:var(--ink);background:#efece5;padding:.35rem .6rem;border-radius:999px;align-self:flex-start;margin-bottom:.8rem}
-    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebanon Business Homepages | MatrixLeb Demo Portfolio</title>
+<meta name="description" content="Fifteen considered one-page homepages for Lebanon businesses: hair and beauty, bakeries, flowers, gifts, photography, events and jewellery.">
+<meta name="theme-color" content="#F7F1E7">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F1E7;--paper2:#EFE5D7;--ink:#241C18;--muted:#6E6056;--accent:#9A4F30;--soft:#EAD9C8;--line:rgba(36,28,24,.12);--wrap:1240px;--ease:cubic-bezier(.22,.75,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}a{color:inherit}h1,h2,h3,p{margin:0}
+.wrap{width:min(var(--wrap),calc(100% - 2*clamp(1.15rem,4vw,2.6rem)));margin-inline:auto}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;padding:.75rem 1rem;background:var(--accent);color:#fff;z-index:99;border-radius:8px}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:.25s}
+.site-header.scrolled{border-color:var(--line);box-shadow:0 12px 30px -30px rgba(36,28,24,.5)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:74px}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.brand-mark{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-family:Fraunces,serif;font-size:1rem;color:var(--accent)}
+.brand-text{display:flex;flex-direction:column;line-height:1.12}.brand-text strong{font-size:.9rem;letter-spacing:.02em}.brand-text span{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.header-note{font-size:.72rem;color:var(--muted)}
+.header-note a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.hero{padding:clamp(3.6rem,7vw,6.5rem) 0 clamp(2.5rem,5vw,4rem);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:600px;height:600px;border-radius:50%;right:-220px;top:-200px;background:radial-gradient(circle,rgba(154,79,48,.14),transparent 68%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);align-items:center;position:relative;z-index:1}
+.kicker{display:flex;align-items:center;gap:.7rem;font-size:.66rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(2.6rem,5.8vw,5.3rem);line-height:.98;letter-spacing:-.03em;max-width:14ch;text-wrap:balance}
+.hero-lead{font-size:1.02rem;line-height:1.75;color:var(--muted);max-width:50ch;margin-top:1.35rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);max-width:480px}
+.hero-meta div strong{display:block;font-family:Fraunces,serif;font-size:1.5rem;line-height:1;color:var(--accent)}.hero-meta div span{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 140px;gap:.6rem}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:14px;filter:saturate(.92)}
+.collage img:first-child{grid-row:span 2;border-radius:100px 100px 14px 14px}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;padding:1rem 0 2rem}
+.filter{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;font:inherit;font-size:.75rem;font-weight:700;color:var(--muted);cursor:pointer;transition:.2s}
+.filter:hover{background:#fff;color:var(--ink)}
+.filter.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;padding-bottom:clamp(4rem,7vw,6rem)}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 28px 60px -34px rgba(36,28,24,.4);border-color:rgba(154,79,48,.3)}
+.pcard-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--soft)}
+.pcard-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.pcard:hover .pcard-media img{transform:scale(1.035)}
+.pcard-tag{position:absolute;left:.75rem;top:.75rem;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border:1px solid rgba(36,28,24,.08);border-radius:999px;padding:.32rem .6rem;font-size:.6rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.pcard-body{padding:1.15rem 1.2rem 1.25rem;display:flex;flex-direction:column;flex:1}
+.pcard-top{display:flex;justify-content:space-between;gap:.75rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.pcard h2{font-family:Fraunces,serif;font-size:1.28rem;line-height:1.2;letter-spacing:-.01em;font-weight:600}
+.pcard p{font-size:.8rem;line-height:1.6;color:var(--muted);margin:.5rem 0 1rem}
+.pcard-link{margin-top:auto;display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:800;color:var(--accent)}
+.pcard-link svg{width:13px;height:13px;transition:transform .2s}
+.pcard:hover .pcard-link svg{transform:translate(2px,-2px)}
+.site-footer{border-top:1px solid var(--line);padding:2rem 0 2.4rem}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.68rem;color:var(--muted);line-height:1.6}
+.foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.collage{grid-template-columns:1fr 1fr;grid-template-rows:200px;max-width:620px}.collage img:first-child{grid-row:span 1;border-radius:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.header-note{display:none}.grid{grid-template-columns:1fr}.collage{display:none}.hero-meta{gap:1rem}.filter{font-size:.7rem;padding:.5rem .75rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pcard,.pcard-media img,.pcard-link svg{transition:none}}
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <p class="k">MatrixLeb / Demo Portfolio</p>
-    <h1>15 businesses. 15 different websites.</h1>
-    <p class="lead">Each demo has a distinct layout, typography, color system, and a unique menu page with photos. Open any site to preview.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><strong>MatrixLeb</strong><span>Demo portfolio</span></span></a>
+    <p class="header-note">15 businesses · 15 homepages · <a href="#businesses">Browse the collection</a></p>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Lebanon business homepages · 2026</p>
+        <h1>Fifteen businesses. One considered web system.</h1>
+        <p class="hero-lead">A collection of warm, professional one-page homepages built for local businesses across Lebanon. Each one has its own palette, photography and voice, with a hero, services, booking, reviews and contact details in the same clear rhythm.</p>
+        <div class="hero-meta"><div><strong>15</strong><span>homepages</span></div><div><strong>6</strong><span>service cards each</span></div><div><strong>1</strong><span>booking flow</span></div></div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <img src="nizar-beauty-lounge/assets/home-hero.jpg" alt="">
+        <img src="helenes-bakery/assets/home-hero.jpg" alt="">
+        <img src="nathalie-flowers/assets/home-hero.jpg" alt="">
+      </div>
+    </div>
+  </section>
+  <div class="wrap" id="businesses">
+    <div class="filters" role="group" aria-label="Filter businesses by category">
+      <button class="filter active" type="button" data-filter="All">All</button><button class="filter" type="button" data-filter="Hair &amp; Beauty">Hair &amp; Beauty</button><button class="filter" type="button" data-filter="Bakery &amp; Pastry">Bakery &amp; Pastry</button><button class="filter" type="button" data-filter="Flowers">Flowers</button><button class="filter" type="button" data-filter="Gifts &amp; Events">Gifts &amp; Events</button><button class="filter" type="button" data-filter="Photography &amp; Events">Photography &amp; Events</button><button class="filter" type="button" data-filter="Jewellery">Jewellery</button>
+    </div>
     <div class="grid">
-      <a class="card" href="nizar-beauty-lounge/index.html"><span class="tag">Editorial Split</span><div class="k">Hair & Beauty · Boqaata, Chouf</div><h2>Hair & Beauty Lounge by Nizar</h2><p>Premium salon design with editorial menu layout.</p><div class="meta"><span>+961 71 137 773</span><span>@nizarbeautylounge</span></div></a>
-      <a class="card" href="helenes-bakery/index.html"><span class="tag">Warm Rustic</span><div class="k">Bakery · Koura</div><h2>Helene's Bakery</h2><p>Warm bakery feel with rustic board menu.</p><div class="meta"><span>+961 3 343 053</span><span>@helenesbakery</span></div></a>
-      <a class="card" href="louis-pastry/index.html"><span class="tag">Luxe Fullbleed</span><div class="k">Pastry · Zahle</div><h2>Louis Pastry</h2><p>Luxury dessert brand with alternating menu bands.</p><div class="meta"><span>+961 70 373 516</span><span>@louis.pastry</span></div></a>
-      <a class="card" href="nathalie-flowers/index.html"><span class="tag">Botanical Minimal</span><div class="k">Florist · Jbeil</div><h2>Nathalie Flowers</h2><p>Soft botanical look with floral catalog menu.</p><div class="meta"><span>+961 81 442 557</span><span>@nathalie.flowers.lb</span></div></a>
-      <a class="card" href="anthony-flowers-balloons/index.html"><span class="tag">Bold Event</span><div class="k">Flowers & Balloons · Bourj Hammoud</div><h2>Anthony Flowers & Balloons</h2><p>Bold celebration style with party tile menu.</p><div class="meta"><span>+961 1 263 606</span><span>@anthonyflowersballoons</span></div></a>
-      <a class="card" href="fani-flowers-jezzine/index.html"><span class="tag">Nature Gallery</span><div class="k">Florist · Jezzine</div><h2>Fani Flowers Jezzine</h2><p>Nature-inspired design with mosaic menu.</p><div class="meta"><span>+961 76 126 226</span><span>@fani.flowers</span></div></a>
-      <a class="card" href="hn-gift/index.html"><span class="tag">Playful Grid</span><div class="k">Gift Shop · Saida</div><h2>HN Gift</h2><p>Playful gift shop with shop-grid menu.</p><div class="meta"><span>+961 70 065 082</span><span>@hn.gift</span></div></a>
-      <a class="card" href="alaa-saleh-photography/index.html"><span class="tag">Cinematic Dark</span><div class="k">Photography · Saida</div><h2>Alaa Saleh Photography</h2><p>Cinematic portfolio with package menu.</p><div class="meta"><span>+961 70 852 999</span><span>@a.saleh</span></div></a>
-      <a class="card" href="maison-de-farah/index.html"><span class="tag">Elegant Atelier</span><div class="k">Event & Gift Design · Saida</div><h2>Maison De Farah</h2><p>Refined atelier with elegant service menu.</p><div class="meta"><span>+961 3 076 078</span><span>@maisondefarah</span></div></a>
-      <a class="card" href="rami-dabbour-hair-artist/index.html"><span class="tag">Barber Bold</span><div class="k">Hair Artist · Tal Al Bayda</div><h2>Rami Dabbour Hair Artist</h2><p>Bold barber identity with board menu.</p><div class="meta"><span>+961 81 834 665</span><span>@ramihairartist</span></div></a>
-      <a class="card" href="violet-salon/index.html"><span class="tag">Soft Lavender</span><div class="k">Beauty Salon · Tyre</div><h2>Violet Salon</h2><p>Soft lavender salon with card menu.</p><div class="meta"><span>+961 70 779 329</span><span>@salonn_violet</span></div></a>
-      <a class="card" href="glam-by-theresaa/index.html"><span class="tag">Glam Masonry</span><div class="k">Makeup & Beauty · Mejdlayya</div><h2>Glam By Theresaa</h2><p>Glam lookbook style with photo menu.</p><div class="meta"><span>+961 78 915 570</span><span>@glambytheresaa</span></div></a>
-      <a class="card" href="fawaz-el-namel-jewellery/index.html"><span class="tag">Jewelry Dark</span><div class="k">Jewellery · Tripoli</div><h2>Fawaz El Namel Jewellery</h2><p>Dark luxury jewelry with showcase collections.</p><div class="meta"><span>+961 3 150 002</span><span>@fawazelnamel.jewelry</span></div></a>
-      <a class="card" href="lea-ly-jewellery/index.html"><span class="tag">Coastal Jewelry</span><div class="k">Jewellery Boutique · Batroun</div><h2>Lea-Ly Jewellery</h2><p>Coastal boutique with catalog collections.</p><div class="meta"><span>+961 76 700 434</span><span>@lea_ly_shop</span></div></a>
-      <a class="card" href="lady-jewelry/index.html"><span class="tag">Classic Boutique</span><div class="k">Jewellery Store · Beirut</div><h2>Lady Jewelry</h2><p>Classic Beirut boutique with collection menu.</p><div class="meta"><span>+961 1 819 596</span><span>@theladyjewelry</span></div></a>
+      <a class="pcard" href="nizar-beauty-lounge/index.html" data-group="Hair &amp; Beauty">
+        <div class="pcard-media"><img src="nizar-beauty-lounge/assets/home-hero.jpg" alt="Warmly lit hair salon interior with styling chairs and mirrors" loading="eager" width="900" height="600"><span class="pcard-tag">Hair &amp; Beauty</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>01</span><span>Boqaata, Chouf</span></div>
+          <h2>Hair &amp; Beauty Lounge by Nizar</h2>
+          <p>Hair, colour and occasion styling in a calm Boqaata lounge, where the consultation matters as much as the result.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="helenes-bakery/index.html" data-group="Bakery &amp; Pastry">
+        <div class="pcard-media"><img src="helenes-bakery/assets/home-hero.jpg" alt="Fresh loaves of bread cooling on a bakery shelf" loading="eager" width="900" height="600"><span class="pcard-tag">Bakery &amp; Pastry</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>02</span><span>Koura</span></div>
+          <h2>Helene&#39;s Bakery</h2>
+          <p>Bread out of the oven before the road wakes up, manakish made to order, and cakes for the moments that deserve one.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="louis-pastry/index.html" data-group="Bakery &amp; Pastry">
+        <div class="pcard-media"><img src="louis-pastry/assets/home-hero.jpg" alt="Elegant pastries arranged on a marble counter" loading="eager" width="900" height="600"><span class="pcard-tag">Bakery &amp; Pastry</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>03</span><span>Zahlé</span></div>
+          <h2>Louis Pastry</h2>
+          <p>French technique, Lebanese generosity, and a pastry counter in Zahlé that makes an ordinary afternoon feel like an occasion.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="nathalie-flowers/index.html" data-group="Flowers">
+        <div class="pcard-media"><img src="nathalie-flowers/assets/home-hero.jpg" alt="Soft seasonal bouquet of garden flowers on a table" loading="eager" width="900" height="600"><span class="pcard-tag">Flowers</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>04</span><span>Jbeil</span></div>
+          <h2>Nathalie Flowers</h2>
+          <p>Garden-led bouquets and wedding flowers from Jbeil, arranged with a soft hand and an eye for how they&#39;ll look in your home.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="anthony-flowers-balloons/index.html" data-group="Flowers">
+        <div class="pcard-media"><img src="anthony-flowers-balloons/assets/home-hero.jpg" alt="Colourful balloon installation at a celebration" loading="eager" width="900" height="600"><span class="pcard-tag">Flowers</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>05</span><span>Bourj Hammoud</span></div>
+          <h2>Anthony Flowers &amp; Balloons</h2>
+          <p>Bold bouquets, balloon installations and full celebration setups from Bourj Hammoud, for the moments that should be loud.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="fani-flowers-jezzine/index.html" data-group="Flowers">
+        <div class="pcard-media"><img src="fani-flowers-jezzine/assets/home-hero.jpg" alt="Wildflower bouquet in muted green and cream tones" loading="eager" width="900" height="600"><span class="pcard-tag">Flowers</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>06</span><span>Jezzine</span></div>
+          <h2>Fani Flowers Jezzine</h2>
+          <p>Seasonal flowers and long-lasting plants from Jezzine, chosen for the mountain light and arranged to feel unhurried.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="hn-gift/index.html" data-group="Gifts &amp; Events">
+        <div class="pcard-media"><img src="hn-gift/assets/home-hero.jpg" alt="Thoughtfully wrapped gift boxes with ribbon" loading="lazy" width="900" height="600"><span class="pcard-tag">Gifts &amp; Events</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>07</span><span>Saida</span></div>
+          <h2>HN Gift</h2>
+          <p>Thoughtful gift boxes and personal presents from Saida, put together quickly and wrapped like you spent all week planning.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="alaa-saleh-photography/index.html" data-group="Photography &amp; Events">
+        <div class="pcard-media"><img src="alaa-saleh-photography/assets/home-hero.jpg" alt="Wedding couple photographed in warm evening light" loading="lazy" width="900" height="600"><span class="pcard-tag">Photography &amp; Events</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>08</span><span>Saida</span></div>
+          <h2>Alaa Saleh Photography</h2>
+          <p>Wedding and portrait photography from Saida, with calm direction and a warm, film-like finish that still looks like you.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="maison-de-farah/index.html" data-group="Gifts &amp; Events">
+        <div class="pcard-media"><img src="maison-de-farah/assets/home-hero.jpg" alt="Intimate event table styled with flowers and candles" loading="lazy" width="900" height="600"><span class="pcard-tag">Gifts &amp; Events</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>09</span><span>Wastani, Saida</span></div>
+          <h2>Maison De Farah</h2>
+          <p>Intimate event styling and considered gifts from Saida, for hosts who care about the details but not about the fuss.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="rami-dabbour-hair-artist/index.html" data-group="Hair &amp; Beauty">
+        <div class="pcard-media"><img src="rami-dabbour-hair-artist/assets/home-hero.jpg" alt="Barber&#39;s chair and tools in a warm-toned studio" loading="lazy" width="900" height="600"><span class="pcard-tag">Hair &amp; Beauty</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>10</span><span>Tal Al Bayda</span></div>
+          <h2>Rami Dabbour Hair Artist</h2>
+          <p>Sharp cuts, lived-in colour and a chair in Tal Al Bayda where the consultation is honest and the finish is easy to repeat at home.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="violet-salon/index.html" data-group="Hair &amp; Beauty">
+        <div class="pcard-media"><img src="violet-salon/assets/home-hero.jpg" alt="Salon interior with warm light and mirrors" loading="lazy" width="900" height="600"><span class="pcard-tag">Hair &amp; Beauty</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>11</span><span>Al Ramel, Tyre</span></div>
+          <h2>Violet Salon</h2>
+          <p>Hair, nails and makeup in Al Ramel, Tyre: a neighbourhood salon with a warm welcome and a proper attention to detail.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="glam-by-theresaa/index.html" data-group="Hair &amp; Beauty">
+        <div class="pcard-media"><img src="glam-by-theresaa/assets/home-hero.jpg" alt="Makeup artist working on a soft glam look" loading="lazy" width="900" height="600"><span class="pcard-tag">Hair &amp; Beauty</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>12</span><span>Mejdlayya, near Tripoli</span></div>
+          <h2>Glam By Theresaa</h2>
+          <p>Soft glam, full glam and bridal makeup in Mejdlayya: makeup that looks like you on your best day, not a mask.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="fawaz-el-namel-jewellery/index.html" data-group="Jewellery">
+        <div class="pcard-media"><img src="fawaz-el-namel-jewellery/assets/home-hero.jpg" alt="Gold jewellery displayed on dark velvet" loading="lazy" width="900" height="600"><span class="pcard-tag">Jewellery</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>13</span><span>Tripoli</span></div>
+          <h2>Fawaz El Namel Jewellery</h2>
+          <p>Gold, diamonds and considered guidance in Tripoli: a jeweller&#39;s eye for quality, with the patience to help you choose well.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="lea-ly-jewellery/index.html" data-group="Jewellery">
+        <div class="pcard-media"><img src="lea-ly-jewellery/assets/home-hero.jpg" alt="Layered gold necklaces on a neutral surface" loading="lazy" width="900" height="600"><span class="pcard-tag">Jewellery</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>14</span><span>Batroun</span></div>
+          <h2>Lea-Ly Jewellery</h2>
+          <p>Layered, everyday jewellery with a coastal ease: pieces from Batroun that go from morning coffee to dinner without changing.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
+      <a class="pcard" href="lady-jewelry/index.html" data-group="Jewellery">
+        <div class="pcard-media"><img src="lady-jewelry/assets/home-hero.jpg" alt="Fine gold jewellery arranged in a display case" loading="lazy" width="900" height="600"><span class="pcard-tag">Jewellery</span></div>
+        <div class="pcard-body">
+          <div class="pcard-top"><span>15</span><span>Tarik El Jdideh, Beirut</span></div>
+          <h2>Lady Jewelry</h2>
+          <p>Fine jewellery and unhurried advice in Tarik El Jdideh, for the engagement, the milestone, or the quiet Tuesday gift.</p>
+          <span class="pcard-link">View homepage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></span>
+        </div>
+      </a>
     </div>
   </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot"><span>© 2026 MatrixLeb. Demo concepts for demonstration purposes.</span><span>Reviews, opening hours and email addresses are illustrative. Phone numbers and locations are from public listings. Photography via Unsplash.</span></div>
+</footer>
+<script>
+(function(){
+  var header=document.getElementById("top");
+  function scroll(){header.classList.toggle("scrolled",window.scrollY>10)}
+  scroll();window.addEventListener("scroll",scroll,{passive:true});
+  var buttons=Array.prototype.slice.call(document.querySelectorAll(".filter"));
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".pcard"));
+  buttons.forEach(function(button){
+    button.addEventListener("click",function(){
+      var group=button.getAttribute("data-filter");
+      buttons.forEach(function(b){b.classList.toggle("active",b===button)});
+      cards.forEach(function(card){
+        var show=group==="All"||card.getAttribute("data-group")===group;
+        card.style.display=show?"":"none";
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
