@@ -1,5 +1,7 @@
 # Lebanon Business Homepages
 
+Live demo: <https://lebanon-business-demos.onrender.com>
+
 A demo collection of fifteen one-page homepages for local businesses across Lebanon. Each page has its own palette, typography and photography, while sharing one layout system: hero, six services, an approach section, booking request form, five reviews, contact details and jump links.
 
 ## Structure
